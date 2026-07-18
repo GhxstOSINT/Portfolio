@@ -1,0 +1,1081 @@
+<!doctype html>
+<html lang="en" data-redirect-timezone="1">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>GhxstOSINT - Portfolio</title>
+    <meta name="description" content="Portfolio of GhxstOSINT: Specialized in Cybersecurity, Open Source Intelligence (OSINT), and System Architecture.">
+    <link href="https://github.com/GhxstOSINT.png" rel="icon" media="(prefers-color-scheme: light)">
+    <link href="https://github.com/GhxstOSINT.png" rel="icon" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-icon" href="https://github.com/GhxstOSINT.png">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="GhxstOSINT Portfolio">
+    <meta property="og:description" content="Cybersecurity & OSINT Portfolio">
+    <meta property="og:image" content="https://github.com/GhxstOSINT.png">
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Luxurious+Script&family=Fraunces:opsz,wght@9..144,600..900&display=swap" rel="stylesheet">
+
+	<style>
+		:root {
+			--bg-dark: #000000;
+			--bg-panel: #0a0a0a;
+			--bg-light: #121212;
+			--accent: #4dff7a; /* Lighter Hacker Green */
+			--text-main: #f0f0f0;
+			--text-muted: #888888;
+			--border-color: #222222;
+			--font-mono: 'Space Mono', 'Fira Code', monospace;
+			--font-sans: 'Inter', sans-serif;
+		}
+
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+			-webkit-font-smoothing: antialiased;
+			-moz-osx-font-smoothing: grayscale;
+		}
+
+		body {
+			background-color: var(--bg-dark);
+			color: var(--text-main);
+			font-family: var(--font-sans);
+			line-height: 1.6;
+			overflow-x: hidden;
+		}
+
+		.container {
+			max-width: 1440px;
+			margin: 0 auto;
+			padding: 0 24px;
+		}
+
+		/* Top Navigation */
+		nav {
+			position: fixed;
+			top: 20px;
+			left: 50%;
+			transform: translateX(-50%);
+			z-index: 100;
+			background: rgba(10, 10, 10, 0.6);
+			backdrop-filter: blur(12px);
+			-webkit-backdrop-filter: blur(12px);
+			border: 1px solid var(--border-color);
+			border-radius: 50px;
+			padding: 8px 16px;
+			display: flex;
+			gap: 24px;
+		}
+
+		nav a {
+			color: var(--text-muted);
+			text-decoration: none;
+			font-family: var(--font-mono);
+			font-size: 14px;
+			text-transform: uppercase;
+			transition: color 0.3s ease;
+		}
+
+		nav a:hover, nav a.active {
+			color: var(--accent);
+		}
+
+		/* Hero Section with Black Hole Background */
+		.hero {
+			height: 100vh;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+			align-items: center;
+			text-align: center;
+			position: relative;
+			background: transparent;
+		}
+
+		/* The canvas container is absolute so it scrolls up naturally with the hero section */
+		#hero-background {
+			position: absolute;
+			top: 0; 
+			left: 0; 
+			width: 100%; 
+			height: 100%;
+			z-index: 0;
+			background-color: var(--bg-dark);
+			overflow: hidden;
+		}
+
+		#hero-background canvas {
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+		}
+
+		.hero-content {
+			z-index: 2; /* Ensures it sits above the absolute canvas */
+			pointer-events: none;
+		}
+
+		.hero-title {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			margin-bottom: 24px;
+		}
+
+		/* "Ghxst" — luxurious cursive script, echoing the reference image's "Old" */
+		.hero-title .title-top {
+			font-family: 'Luxurious Script', cursive;
+			font-size: clamp(2.5rem, 9vw, 6.5rem);
+			font-weight: 400;
+			line-height: 1;
+			color: var(--text-main);
+			text-shadow: 0 0 16px rgba(255, 255, 255, 0.55), 0 0 36px rgba(77, 255, 122, 0.25);
+			margin-bottom: -0.12em; /* slight overlap with the line below, like the reference */
+		}
+
+		/* "OSINT" — bold display serif, echoing the reference image's "Money" */
+		.hero-title .title-bottom {
+			font-family: 'Fraunces', serif;
+			font-optical-sizing: auto;
+			font-weight: 900;
+			font-size: clamp(3.5rem, 15vw, 9.5rem);
+			line-height: 1;
+			letter-spacing: -0.02em;
+			color: var(--accent);
+			text-shadow: 0 0 18px rgba(77, 255, 122, 0.55), 0 0 46px rgba(77, 255, 122, 0.3);
+		}
+
+		.hero p {
+			font-size: 1.25rem;
+			color: var(--text-muted);
+			max-width: 600px;
+			margin: 0 auto;
+		}
+
+		/* Stats/Ticker Bar */
+		.stats-bar {
+			display: flex;
+			justify-content: space-between;
+			border-top: 1px solid var(--border-color);
+			border-bottom: 1px solid var(--border-color);
+			padding: 16px 24px;
+			font-family: var(--font-mono);
+			font-size: 12px;
+			color: var(--text-muted);
+			text-transform: uppercase;
+			background: var(--bg-panel);
+			position: relative;
+			z-index: 10;
+		}
+
+		.stats-bar span {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.stats-bar .dot {
+			width: 8px;
+			height: 8px;
+			background-color: var(--accent);
+			border-radius: 50%;
+			display: inline-block;
+			box-shadow: 0 0 10px var(--accent);
+		}
+
+		/* Projects Section */
+		.projects-section-wrapper {
+			position: relative;
+			z-index: 10;
+			background-color: var(--bg-panel);
+		}
+
+		.projects-section {
+			padding: 120px 0;
+		}
+
+		.section-header {
+			display: flex;
+			justify-content: space-between;
+			align-items: flex-end;
+			margin-bottom: 64px;
+			border-bottom: 1px solid var(--border-color);
+			padding-bottom: 24px;
+		}
+
+		.section-header h2 {
+			font-family: var(--font-mono);
+			font-size: 2rem;
+			color: var(--text-main);
+		}
+
+		.section-header a {
+			color: var(--accent);
+			text-decoration: none;
+			font-family: var(--font-mono);
+			font-size: 14px;
+		}
+
+		.projects-grid {
+			display: grid;
+			grid-template-columns: 1fr;
+			gap: 40px;
+		}
+
+		.project-card {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 40px;
+			background: var(--bg-light);
+			border: 1px solid var(--border-color);
+			border-radius: 8px;
+			padding: 40px;
+			transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease, opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+			text-decoration: none;
+			color: inherit;
+
+			/* Start hidden + shifted down; JS toggles .is-visible as each card scrolls in/out of view */
+			opacity: 0;
+			transform: translateY(40px);
+		}
+
+		.project-card.is-visible {
+			opacity: 1;
+			transform: translateY(0);
+		}
+
+		/* Stagger each card slightly behind the previous one for a cascading reveal */
+		.project-card:nth-child(1) { transition-delay: 0s; }
+		.project-card:nth-child(2) { transition-delay: 0.12s; }
+		.project-card:nth-child(3) { transition-delay: 0.24s; }
+		.project-card:nth-child(4) { transition-delay: 0.36s; }
+		.project-card:nth-child(5) { transition-delay: 0.48s; }
+		.project-card:nth-child(6) { transition-delay: 0.6s; }
+
+		/* No delay on the way out, so it fades out promptly when scrolled past (either direction) */
+		.project-card:not(.is-visible) {
+			transition-delay: 0s;
+		}
+
+		.project-card:hover {
+			border-color: var(--accent);
+			transform: translateY(-5px);
+			box-shadow: 0 10px 30px rgba(77, 255, 122, 0.05);
+		}
+
+		.project-card.is-visible:hover {
+			transform: translateY(-5px);
+		}
+
+		.project-info {
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+		}
+
+		.project-meta {
+			font-family: var(--font-mono);
+			color: var(--accent);
+			font-size: 14px;
+			margin-bottom: 16px;
+			display: flex;
+			align-items: center;
+			gap: 12px;
+		}
+
+		.project-meta .lang-dot {
+			width: 10px;
+			height: 10px;
+			border-radius: 50%;
+			display: inline-block;
+		}
+		.lang-python { background-color: #3572A5; }
+		.lang-c { background-color: #555555; }
+		.lang-shell { background-color: #89e051; }
+
+		.project-title {
+			font-size: 2.5rem;
+			font-weight: 700;
+			margin-bottom: 24px;
+			line-height: 1.2;
+			font-family: var(--font-mono); /* monospace reads better while it's scrambling */
+			min-height: 1.2em;
+		}
+
+		.project-desc {
+			color: var(--text-muted);
+			font-size: 1rem;
+			margin-bottom: 32px;
+		}
+
+		.project-tags {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 12px;
+		}
+
+		.tag {
+			font-family: var(--font-mono);
+			font-size: 12px;
+			padding: 6px 12px;
+			border: 1px solid var(--border-color);
+			border-radius: 4px;
+			color: var(--text-muted);
+		}
+
+		.project-visual {
+			background: var(--bg-dark);
+			border: 1px solid var(--border-color);
+			border-radius: 4px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			overflow: hidden;
+			position: relative;
+			min-height: 300px;
+		}
+
+		.terminal-mockup {
+			width: 100%;
+			height: 100%;
+			padding: 20px;
+			font-family: var(--font-mono);
+			color: var(--accent);
+			font-size: 14px;
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-start;
+			background: #050505;
+		}
+
+		.terminal-header {
+			display: flex;
+			gap: 8px;
+			margin-bottom: 16px;
+		}
+
+		.term-dot {
+			width: 12px;
+			height: 12px;
+			border-radius: 50%;
+		}
+		.term-dot.r { background: #ff5f56; }
+		.term-dot.y { background: #ffbd2e; }
+		.term-dot.g { background: #27c93f; }
+
+		/* Live "typed" terminal body */
+		.term-body p {
+			margin-bottom: 6px;
+			min-height: 1.2em;
+			word-break: break-word;
+		}
+
+		/* Blinking cursor that sits at the end of whichever line is currently being "typed" */
+		.term-cursor {
+			display: inline-block;
+			width: 8px;
+			height: 15px;
+			margin-left: 2px;
+			background: var(--accent);
+			vertical-align: text-bottom;
+			animation: cursorBlink 0.9s step-end infinite;
+		}
+
+		@keyframes cursorBlink {
+			50% { opacity: 0; }
+		}
+
+		/* Once a command "finishes executing", its output line glows while it blinks */
+		.term-glow {
+			animation: termGlow 1.6s ease-in-out infinite;
+		}
+
+		@keyframes termGlow {
+			0%, 100% {
+				opacity: 1;
+				text-shadow: 0 0 6px rgba(77, 255, 122, 0.75), 0 0 16px rgba(77, 255, 122, 0.4);
+			}
+			50% {
+				opacity: 0.45;
+				text-shadow: 0 0 2px rgba(77, 255, 122, 0.15);
+			}
+		}
+
+		/* Footer */
+		footer {
+			background: var(--bg-panel);
+			border-top: 1px solid var(--border-color);
+			padding: 80px 0 40px;
+			position: relative;
+			z-index: 10;
+		}
+
+		.footer-grid {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 40px;
+			margin-bottom: 80px;
+		}
+
+		.footer-brand h3 {
+			font-family: var(--font-mono);
+			font-size: 2rem;
+			color: var(--text-main);
+			margin-bottom: 16px;
+		}
+
+		.footer-brand p {
+			color: var(--text-muted);
+			font-family: var(--font-mono);
+			font-size: 14px;
+		}
+
+		.footer-links {
+			display: flex;
+			flex-direction: column;
+			gap: 16px;
+			align-items: flex-end;
+		}
+
+		.footer-links a {
+			color: var(--text-main);
+			text-decoration: none;
+			font-family: var(--font-mono);
+			font-size: 1.5rem;
+			transition: color 0.3s ease;
+		}
+
+		.footer-links a:hover {
+			color: var(--accent);
+		}
+
+		.footer-bottom {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding-top: 24px;
+			border-top: 1px solid var(--border-color);
+			font-family: var(--font-mono);
+			font-size: 12px;
+			color: var(--text-muted);
+		}
+
+		@media (max-width: 1024px) {
+			.project-card {
+				grid-template-columns: 1fr;
+			}
+			.project-visual {
+				min-height: 250px;
+				order: -1;
+			}
+		}
+
+		@media (max-width: 768px) {
+			.footer-grid {
+				grid-template-columns: 1fr;
+			}
+			.footer-links {
+				align-items: flex-start;
+			}
+			.stats-bar {
+				flex-direction: column;
+				gap: 12px;
+				align-items: center;
+			}
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			.project-card, .term-cursor, .term-glow {
+				animation: none !important;
+				transition: none !important;
+				opacity: 1 !important;
+				transform: none !important;
+				text-shadow: none !important;
+			}
+		}
+	</style>
+</head>
+<body>
+
+	<nav>
+		<a href="#home" class="active">/ Home</a>
+		<a href="#work">/ Repos</a>
+		<a href="https://github.com/GhxstOSINT" target="_blank">/ GitHub</a>
+	</nav>
+
+	<div id="main">
+
+		<!-- Hero Section -->
+		<section id="home" class="hero">
+			<!-- Black Hole Canvas Container (Now absolute, scrolls with hero) -->
+			<div id="hero-background"></div>
+			
+			<div class="hero-content">
+				<p style="font-family: var(--font-mono); color: var(--accent); margin-bottom: 16px;">> INIT_ENV: WSL_UBUNTU...</p>
+				<div class="hero-title">
+					<span class="title-top">Ghxst</span>
+					<span class="title-bottom">OSINT</span>
+				</div>
+				<p>Quant Enthusiast and a certified Script Kiddie. Focusing on Quantitative Finance and Security Analysis.</p>
+			</div>
+		</section>
+
+		<!-- Solid Background wrapper covering the content below the hero -->
+		<div class="projects-section-wrapper">
+			<div class="stats-bar">
+				<span><span class="dot"></span> STATUS: LOCKED AND LOADED</span>
+				<span>ENV: WSL // KALI</span>
+				<span>SYS.TIME.LOAD: <span id="clock">00:00:00</span></span>
+				<span>USER: LARPER</span>
+			</div>
+
+			<section id="work" class="projects-section container">
+				<div class="section-header">
+					<h2>> /REPOSITORIES</h2>
+					<a href="https://github.com/GhxstOSINT?tab=repositories" target="_blank">VIEW_ALL_ON_GITHUB -></a>
+				</div>
+
+				<div class="projects-grid">
+
+					<!-- Project 1: CTF101 -->
+					<a href="https://github.com/GhxstOSINT/CTF101" target="_blank" class="project-card">
+						<div class="project-info">
+							<div>
+								<div class="project-meta">
+									<span>[ 01 ]</span>
+									<span class="lang-dot lang-shell"></span>
+									<span>Shell</span>
+								</div>
+								<h3 class="project-title">CTF101</h3>
+								<p class="project-desc">A curated collection of battle-tested security tools designed to bridge the gap between command-line power and rapid web utilities for competitive CTF scenarios.</p>
+							</div>
+							<div class="project-tags">
+								<span class="tag">Forensics</span>
+								<span class="tag">Enumeration</span>
+								<span class="tag">Reverse-Eng</span>
+								<span class="tag">Steganography</span>
+								<span class="tag">Web Exploitation</span>
+							</div>
+						</div>
+						<div class="project-visual">
+							<div class="terminal-mockup">
+								<div class="terminal-header">
+									<div class="term-dot r"></div>
+									<div class="term-dot y"></div>
+									<div class="term-dot g"></div>
+								</div>
+								<div class="term-body"></div>
+							</div>
+						</div>
+					</a>
+
+					<!-- Project 2: NEATFREAK -->
+					<a href="https://github.com/GhxstOSINT/NEATFREAK" target="_blank" class="project-card">
+						<div class="project-info">
+							<div>
+								<div class="project-meta">
+									<span>[ 02 ]</span>
+									<span class="lang-dot lang-python"></span>
+									<span>Python</span>
+								</div>
+								<h3 class="project-title">NEATFREAK</h3>
+								<p class="project-desc">A utility-focused optimization suite designed to clean environments and automate repetitive system tasks. Built to maintain high-performance standards in WSL and Linux environments.</p>
+							</div>
+							<div class="project-tags">
+								<span class="tag">Automation</span>
+								<span class="tag">Optimization</span>
+								<span class="tag">WSL</span>
+							</div>
+						</div>
+						<div class="project-visual">
+							<div class="terminal-mockup">
+								<div class="terminal-header">
+									<div class="term-dot r"></div>
+									<div class="term-dot y"></div>
+									<div class="term-dot g"></div>
+								</div>
+								<div class="term-body"></div>
+							</div>
+						</div>
+					</a>
+
+					<!-- Project 3: Caesar Cipher -->
+					<a href="https://github.com/GhxstOSINT/caesar-cipher" target="_blank" class="project-card">
+						<div class="project-info">
+							<div>
+								<div class="project-meta">
+									<span>[ 03 ]</span>
+									<span class="lang-dot lang-c"></span>
+									<span>C</span>
+								</div>
+								<h3 class="project-title">Caesar Cipher</h3>
+								<p class="project-desc">A high-performance implementation of the classic Caesar Cipher, focusing on pointer arithmetic and memory efficiency for character manipulation in C.</p>
+							</div>
+							<div class="project-tags">
+								<span class="tag">Cryptography</span>
+								<span class="tag">C-Programming</span>
+								<span class="tag">Low-Level</span>
+							</div>
+						</div>
+						<div class="project-visual">
+							<div class="terminal-mockup">
+								<div class="terminal-header">
+									<div class="term-dot r"></div>
+									<div class="term-dot y"></div>
+									<div class="term-dot g"></div>
+								</div>
+								<div class="term-body"></div>
+							</div>
+						</div>
+					</a>
+
+				</div>
+			</section>
+
+			<!-- Footer -->
+			<footer class="container">
+				<div class="footer-grid">
+					<div class="footer-brand">
+						<h3>GhxstOSINT</h3>
+						<p>> /EOF. Developed by Akshay.</p>
+					</div>
+					<div class="footer-links">
+						<a href="https://github.com/GhxstOSINT" target="_blank">GITHUB ↗</a>
+						<a href="https://linkedin.com/in/akshxykumxr" target="_blank">LINKEDIN ↗</a>
+						<a href="mailto:apandey1_be25@thapar.edu">SECURE_MAIL ↗</a>
+					</div>
+				</div>
+				
+				<div class="footer-bottom">
+					<p>© 2026 GHXSTOSINT / AKSHAY. ALL RIGHTS RESERVED.</p>
+					<p>SYS.VER 6.9.69</p>
+				</div>
+			</footer>
+		</div>
+
+	</div>
+
+	<!-- Black Hole Animation Script -->
+	<script>
+		(function initBlackHole() {
+			const container = document.getElementById('hero-background');
+			if (!container) return;
+
+			// Configuration parameters with lighter greens
+			const config = {
+				voidRadius: 45,     // Size of the event horizon
+				voidX: 50,          // % X center
+				voidY: 50,          // % Y center
+				particleCount: 1500, // Number of stars/particles
+				particleSize: 1.5,  // Base size multiplier
+				colors: ["#4dff7a", "#ffffff", "#33cc66", "#ccffdd"], // Lighter greens
+				outerRadius: 80,    // % of screen size the disk reaches
+				tilt: 20,           // 3D pitch
+				tiltSideway: 160,   // 3D yaw/roll
+				trailAlpha: 0.2,    // How fast trails fade (lower = longer trails)
+				orbitSpeed: 4,      // Rotation speed
+				pullSpeed: 0,       // Inward gravity pull
+				perspective: 1300
+			};
+
+			// Create Canvases
+			const bgCanvas = document.createElement('canvas');
+			const fgCanvas = document.createElement('canvas');
+			bgCanvas.style.position = 'absolute';
+			fgCanvas.style.position = 'absolute';
+			fgCanvas.style.pointerEvents = 'none';
+			container.appendChild(bgCanvas);
+			container.appendChild(fgCanvas);
+
+			const ctx = bgCanvas.getContext('2d');
+			const fgCtx = fgCanvas.getContext('2d');
+
+			let width, height, voidCx, voidCy, outerRad;
+			let particles = [];
+			let animationFrameId;
+
+			function resize() {
+				const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+				width = window.innerWidth;
+				height = window.innerHeight; // Fill viewport based on hero height
+				
+				bgCanvas.width = width * dpr;
+				bgCanvas.height = height * dpr;
+				bgCanvas.style.width = `${width}px`;
+				bgCanvas.style.height = `${height}px`;
+				
+				fgCanvas.width = width * dpr;
+				fgCanvas.height = height * dpr;
+				fgCanvas.style.width = `${width}px`;
+				fgCanvas.style.height = `${height}px`;
+
+				voidCx = (config.voidX / 100) * width;
+				voidCy = (config.voidY / 100) * height;
+
+				// Calculate max outer radius based on screen
+				const maxR = width / 2;
+				outerRad = config.voidRadius + (config.outerRadius / 100) * (maxR - config.voidRadius);
+
+				seedParticles();
+			}
+
+			function seedParticles() {
+				particles = [];
+				for (let i = 0; i < config.particleCount; i++) {
+					// Power distribution so more particles cluster near the event horizon
+					const r = config.voidRadius + Math.pow(Math.random(), 2) * (outerRad - config.voidRadius);
+					particles.push({
+						angle: Math.random() * Math.PI * 2,
+						radius: r,
+						height: (Math.random() - 0.5) * 16, // Disk thickness
+						speedOffset: 0.75 + Math.random() * 0.5,
+						color: config.colors[Math.floor(Math.random() * config.colors.length)]
+					});
+				}
+			}
+
+			// Parse Hex to RGB for the gradient sphere
+			function hexToRgb(hex) {
+				const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+				return result ? {
+					r: parseInt(result[1], 16),
+					g: parseInt(result[2], 16),
+					b: parseInt(result[3], 16)
+				} : { r: 0, g: 0, b: 0 };
+			}
+			const voidRgb = hexToRgb("#000000"); // Center is pure void
+
+			let lastTime = performance.now();
+
+			function draw(now) {
+				// Pause rendering if scrolled completely past the hero section
+				if (window.scrollY > window.innerHeight) {
+					lastTime = now;
+					animationFrameId = requestAnimationFrame(draw);
+					return;
+				}
+
+				const dt = Math.min((now - lastTime) / 16.667, 3);
+				lastTime = now;
+
+				const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+				
+				ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+				fgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+				ctx.globalAlpha = 1.0;
+				fgCtx.globalAlpha = 1.0;
+
+				// Fade trails
+				ctx.globalCompositeOperation = "destination-out";
+				ctx.fillStyle = `rgba(0, 0, 0, ${config.trailAlpha})`;
+				ctx.fillRect(0, 0, width, height);
+				ctx.globalCompositeOperation = "source-over";
+
+				fgCtx.globalCompositeOperation = "destination-out";
+				fgCtx.fillStyle = `rgba(0, 0, 0, ${config.trailAlpha})`;
+				fgCtx.fillRect(0, 0, width, height);
+				fgCtx.globalCompositeOperation = "source-over";
+
+				const tiltRad = (config.tilt * Math.PI) / 180;
+				const tiltSidewayRad = (config.tiltSideway * Math.PI) / 180;
+
+				let bgPts = [];
+				let fgPts = [];
+
+				// Update Physics and Project 3D to 2D
+				for (let i = 0; i < particles.length; i++) {
+					let pt = particles[i];
+
+					// Relativistic speed mapping
+					const speedFactor = Math.sqrt(config.voidRadius / Math.max(pt.radius, 10));
+					const localOrbitSpeed = config.orbitSpeed * speedFactor * pt.speedOffset;
+					const localPullSpeed = config.pullSpeed * speedFactor * pt.speedOffset;
+
+					pt.angle += localOrbitSpeed * 0.012 * dt;
+					pt.radius -= localPullSpeed * dt;
+
+					// Respawn if consumed by the void
+					if (pt.radius < config.voidRadius) {
+						pt.radius = config.voidRadius + 0.7 * (outerRad - config.voidRadius) + Math.random() * 0.3 * (outerRad - config.voidRadius);
+						pt.angle = Math.random() * Math.PI * 2;
+						pt.height = (Math.random() - 0.5) * 16;
+						continue;
+					}
+
+					// Base 3D math (XZ orbital plane)
+					const cosA = Math.cos(pt.angle);
+					const sinA = Math.sin(pt.angle);
+
+					const x_base = pt.radius * cosA;
+					const y_base = pt.height;
+					const z_base = pt.radius * sinA;
+
+					// Apply main inclination tilt
+					const x1 = x_base;
+					const y1 = y_base * Math.cos(tiltRad) + z_base * Math.sin(tiltRad);
+					const z1 = -y_base * Math.sin(tiltRad) + z_base * Math.cos(tiltRad);
+
+					// Apply sideway roll
+					const x3d = x1 * Math.cos(tiltSidewayRad) - y1 * Math.sin(tiltSidewayRad);
+					const y3d = x1 * Math.sin(tiltSidewayRad) + y1 * Math.cos(tiltSidewayRad);
+					const z3d = z1;
+
+					// Perspective projection
+					const scale = config.perspective / (config.perspective + z3d);
+					const px = voidCx + x3d * scale;
+					const py = voidCy + y3d * scale;
+
+					// Culling
+					if (px < -30 || px > width + 30 || py < -30 || py > height + 30) continue;
+
+					const size = Math.max(0.3, config.particleSize * scale);
+					const alpha = Math.max(0.35, 1 - ((z3d + outerRad) / (2 * outerRad)) * 0.45);
+
+					const projected = { x: px, y: py, size: size, alpha: alpha, z: z3d, color: pt.color };
+
+					if (z3d >= 0) bgPts.push(projected);
+					else fgPts.push(projected);
+				}
+
+				// Z-buffer sorting
+				bgPts.sort((a, b) => b.z - a.z);
+				fgPts.sort((a, b) => b.z - a.z);
+
+				// Draw Background Particles
+				for (let i = 0; i < bgPts.length; i++) {
+					let p = bgPts[i];
+					ctx.globalAlpha = p.alpha;
+					ctx.fillStyle = p.color;
+					ctx.beginPath();
+					ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+					ctx.fill();
+				}
+				ctx.globalAlpha = 1.0;
+
+				// Draw Event Horizon Sphere
+				const sphereGrad = ctx.createRadialGradient(
+					voidCx - config.voidRadius * 0.25, voidCy - config.voidRadius * 0.3, config.voidRadius * 0.05,
+					voidCx, voidCy, config.voidRadius
+				);
+				const edgeR = Math.min(255, voidRgb.r + 18);
+				const edgeG = Math.min(255, voidRgb.g + 18);
+				const edgeB = Math.min(255, voidRgb.b + 18);
+				
+				sphereGrad.addColorStop(0, `rgba(${voidRgb.r+8}, ${voidRgb.g+8}, ${voidRgb.b+8}, 1)`);
+				sphereGrad.addColorStop(0.65, `rgba(${voidRgb.r}, ${voidRgb.g}, ${voidRgb.b}, 1)`);
+				sphereGrad.addColorStop(0.92, `rgba(${edgeR}, ${edgeG}, ${edgeB}, 1)`);
+				sphereGrad.addColorStop(1, `rgba(${edgeR}, ${edgeG}, ${edgeB}, 0.9)`);
+
+				ctx.fillStyle = sphereGrad;
+				ctx.beginPath();
+				ctx.arc(voidCx, voidCy, config.voidRadius, 0, Math.PI * 2);
+				ctx.fill();
+
+				// Glow/Rim Light - Adjusted to lighter green
+				const rimGrad = ctx.createRadialGradient(
+					voidCx, voidCy, config.voidRadius * 0.88,
+					voidCx, voidCy, config.voidRadius * 1.02
+				);
+				rimGrad.addColorStop(0, `rgba(77, 255, 122, 0)`);
+				rimGrad.addColorStop(0.6, `rgba(77, 255, 122, 0.1)`);
+				rimGrad.addColorStop(0.85, `rgba(77, 255, 122, 0.2)`);
+				rimGrad.addColorStop(1, `rgba(77, 255, 122, 0)`);
+				
+				ctx.fillStyle = rimGrad;
+				ctx.beginPath();
+				ctx.arc(voidCx, voidCy, config.voidRadius * 1.02, 0, Math.PI * 2);
+				ctx.fill();
+
+				// Draw Foreground Particles
+				for (let i = 0; i < fgPts.length; i++) {
+					let p = fgPts[i];
+					fgCtx.globalAlpha = p.alpha;
+					fgCtx.fillStyle = p.color;
+					fgCtx.beginPath();
+					fgCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+					fgCtx.fill();
+				}
+				fgCtx.globalAlpha = 1.0;
+
+				animationFrameId = requestAnimationFrame(draw);
+			}
+
+			// Init
+			window.addEventListener('resize', resize);
+			resize();
+			animationFrameId = requestAnimationFrame(draw);
+		})();
+
+		// Clock Script
+		function updateClock() {
+			const now = new Date();
+			const options = { timeZone: 'Asia/Tokyo', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' };
+			document.getElementById('clock').textContent = now.toLocaleTimeString('en-US', options);
+		}
+		setInterval(updateClock, 1000);
+		updateClock();
+
+		/* ============================================================
+		   REPO CARDS — fade in/out on scroll (both directions),
+		   title scramble-decode reveal, and a live-typed terminal
+		   with blinking cursor + glowing "executed" line.
+		   ============================================================ */
+		(function initCardReveal() {
+			const cards = document.querySelectorAll('.project-card');
+			if (!cards.length) return;
+
+			const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			const scrambleChars = '!<>-_\\/[]{}—=+*^?#$%&01ABCDEF';
+
+			// The exact terminal output for each card, in document order.
+			const terminalData = [
+				[
+					{ text: 'akshay@ghxst:~/CTF101$ ./recon.sh --mode rapid' },
+					{ text: '[+] Scanning network services...', color: '#888888' },
+					{ text: '[+] Extracting steganography...', color: '#888888' },
+					{ text: '[+] Payload successfully deployed.', color: 'var(--accent)' }
+				],
+				[
+					{ text: 'akshay@ghxst:~/NEATFREAK$ python3 clean.py --level 3' },
+					{ text: '[INFO] Scanning system cache...', color: '#888888' },
+					{ text: '[WARN] Unorganized files detected...', color: '#ffbd2e' },
+					{ text: '[+] System optimized. Performance boost: 12%', color: 'var(--accent)' }
+				],
+				[
+					{ text: 'akshay@ghxst:~/caesar$ ./encrypt --key 3 "OSINT"' },
+					{ text: '[+] Processing character shift...', color: '#888888' },
+					{ text: '[+] Writing memory buffer...', color: '#888888' },
+					{ text: '[+] Ciphertext: RVLQW', color: 'var(--accent)' }
+				]
+			];
+
+			// Scrambles el's text, decoding left-to-right into finalText over `duration` ms.
+			// `token` lets a stale, superseded animation know to stop drawing itself.
+			function scrambleTo(el, finalText, token, duration) {
+				const len = finalText.length;
+				let start = null;
+
+				function step(ts) {
+					if (el.dataset.token !== String(token)) return; // superseded — abort
+					if (!start) start = ts;
+					const progress = Math.min((ts - start) / duration, 1);
+					const revealCount = Math.floor(progress * len);
+
+					let out = '';
+					for (let i = 0; i < len; i++) {
+						if (finalText[i] === ' ') { out += ' '; continue; }
+						out += i < revealCount ? finalText[i] : scrambleChars[Math.floor(Math.random() * scrambleChars.length)];
+					}
+					el.textContent = out;
+
+					if (progress < 1) requestAnimationFrame(step);
+					else el.textContent = finalText;
+				}
+				requestAnimationFrame(step);
+			}
+
+			// Types `lines` into bodyEl one character at a time with a blinking cursor,
+			// pausing briefly between each "command", then glows the final output line.
+			function typeTerminal(bodyEl, lines, token) {
+				bodyEl.innerHTML = '';
+				let i = 0;
+
+				function nextLine() {
+					if (bodyEl.dataset.token !== String(token)) return; // superseded — abort
+					if (i >= lines.length) return;
+
+					const { text, color, pause = 320 } = lines[i];
+					const p = document.createElement('p');
+					if (color) p.style.color = color;
+
+					const textNode = document.createTextNode('');
+					const cursor = document.createElement('span');
+					cursor.className = 'term-cursor';
+					p.appendChild(textNode);
+					p.appendChild(cursor);
+					bodyEl.appendChild(p);
+
+					let c = 0;
+					function typeChar() {
+						if (bodyEl.dataset.token !== String(token)) return; // superseded — abort
+						if (c < text.length) {
+							textNode.textContent += text[c];
+							c++;
+							setTimeout(typeChar, 16 + Math.random() * 26);
+						} else {
+							cursor.remove();
+							i++;
+							if (i >= lines.length) {
+								p.classList.add('term-glow'); // command finished executing — glow it
+							} else {
+								setTimeout(nextLine, pause);
+							}
+						}
+					}
+					typeChar();
+				}
+				nextLine();
+			}
+
+			function renderStatic(card, lines) {
+				const titleEl = card.querySelector('.project-title');
+				const bodyEl = card.querySelector('.term-body');
+				if (titleEl && titleEl.dataset.finalText) titleEl.textContent = titleEl.dataset.finalText;
+				if (bodyEl) {
+					bodyEl.innerHTML = lines.map(l => `<p${l.color ? ` style="color:${l.color}"` : ''}>${l.text}</p>`).join('');
+					const last = bodyEl.lastElementChild;
+					if (last) last.classList.add('term-glow');
+				}
+			}
+
+			cards.forEach((card, idx) => {
+				const titleEl = card.querySelector('.project-title');
+				if (titleEl) titleEl.dataset.finalText = titleEl.textContent.trim();
+				card.dataset.revealToken = '0';
+				card._terminalLines = terminalData[idx] || [];
+			});
+
+			// Respect reduced-motion / missing IntersectionObserver: just show everything, no effects.
+			if (reduceMotion || !('IntersectionObserver' in window)) {
+				cards.forEach(card => {
+					card.classList.add('is-visible');
+					renderStatic(card, card._terminalLines);
+				});
+				return;
+			}
+
+			const observer = new IntersectionObserver((entries) => {
+				entries.forEach(entry => {
+					const card = entry.target;
+					const titleEl = card.querySelector('.project-title');
+					const bodyEl = card.querySelector('.term-body');
+					const token = Number(card.dataset.revealToken) + 1;
+					card.dataset.revealToken = String(token);
+					if (titleEl) titleEl.dataset.token = String(token);
+					if (bodyEl) bodyEl.dataset.token = String(token);
+
+					if (entry.isIntersecting) {
+						// Scrolling toward it (up or down): fade in, scramble-decode the title, retype the terminal.
+						card.classList.add('is-visible');
+						if (titleEl) scrambleTo(titleEl, titleEl.dataset.finalText, token, 650);
+						if (bodyEl) typeTerminal(bodyEl, card._terminalLines, token);
+					} else {
+						// Scrolled away from it (up or down): fade out and reset, so it replays fresh next time.
+						card.classList.remove('is-visible');
+						if (titleEl) titleEl.textContent = '';
+						if (bodyEl) bodyEl.innerHTML = '';
+					}
+				});
+			}, { threshold: 0.2 });
+
+			cards.forEach(card => observer.observe(card));
+		})();
+	</script>
+</body>
+</html>
