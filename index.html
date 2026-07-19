@@ -1367,7 +1367,7 @@
 		// Clock Script
 		function updateClock() {
 			const now = new Date();
-			const options = { timeZone: 'Asia/Tokyo', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' };
+			const options = { timeZone: 'Asia/Kolkata', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' };
 			document.getElementById('clock').textContent = now.toLocaleTimeString('en-US', options);
 		}
 		setInterval(updateClock, 1000);
